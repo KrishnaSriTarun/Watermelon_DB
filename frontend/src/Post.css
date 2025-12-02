@@ -1,0 +1,131 @@
+/* Container */
+.post-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: "Inter", sans-serif;
+}
+
+/* Heading */
+.heading {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* Form Card */
+.form-card {
+  background: #ffffff;
+  padding: 20px;
+  padding-right: 50px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  border: 1px solid #e4e4e4;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.form-card h2 {
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Inputs */
+.input,
+.textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: 1px solid #cfcfcf;
+  background: #fafafa;
+  transition: border-color 0.2s ease;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #6a95ff;
+  outline: none;
+  background: #fff;
+}
+
+.textarea {
+  height: 100px;
+  resize: none;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  background: #6a95ff;
+  color: white;
+  padding: 12px;
+  border: none;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: #5477d3;
+}
+
+/* Post List */
+.list {
+  display: grid;
+  gap: 16px;
+}
+
+/* Post Card */
+.post-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.post-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+}
+
+.post-card p {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.post-card small {
+  font-size: 13px;
+  color: #777;
+}
+
+/* Delete button */
+.delete-btn {
+  margin-top: 10px;
+  background: #e95353;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #ca3b3b;
+}
