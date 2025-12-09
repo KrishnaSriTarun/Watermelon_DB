@@ -3,32 +3,58 @@ import { database } from "./models/Database/database"
 import PostModel from "./models/tables/Post"
 import "./Post.css"
 import { syncWatermelon } from "./models/synchronization/synchronization"
+import User from "./models/tables/User"
+
+type PostWithUser = {
+      post: PostModel;
+      user: User;
+}
+
 
 const PostPage = () => {
       const [title, setTitle] = useState("")
       const [body, setBody] = useState("")
       const [category, setCategory] = useState("")
-      const [posts, setPosts] = useState<PostModel[]>([])
+      const [posts, setPosts] = useState<PostWithUser[]>([]);
+
 
       const postsCollection = database.get<PostModel>("posts")
 
       const fetchPosts = async () => {
-            const all = await postsCollection.query().fetch()
-            setPosts(all)
-      }
+            const allPosts = await postsCollection.query().fetch();
+
+            const postsWithUsers = await Promise.all(
+                  allPosts.map(async (post) => {
+                        const user = await post.user.fetch()
+                        return { post, user };
+                  })
+            );
+
+            setPosts(postsWithUsers);
+      };
+
 
       const handleCreatePost = async () => {
             if (!title.trim() || !body.trim() || !category.trim()) return
 
             await database.write(async () => {
-                  await postsCollection.create((post) => {
-                        post.title = title
-                        post.body = body
-                        post.category = category
-                        post.createdAt = new Date()
-                        post.updatedAt = new Date()
+                  const user = await database.get<User>('users').create(u => {
+                        u.name = "Tarun"
+                        u.email = "tarun@example.com"
+                  })
+
+
+                  await postsCollection.create(post => {
+                        post.title = title;
+                        post.body = body;
+                        post.category = category;
+                        post.createdAt = new Date();
+                        post.updatedAt = new Date();
+
+                        (post.user as any).set(user)
                   })
             })
+
 
             setTitle("")
             setBody("")
@@ -94,11 +120,16 @@ const PostPage = () => {
 
                   {/* List Posts */}
                   <div className="list">
-                        {posts.map((post) => (
+                        {posts.map(({ post, user }) => (
                               <div key={post.id} className="post-card">
                                     <h3>{post.title}</h3>
                                     <p>{post.body}</p>
                                     <p><b>Category:</b> {post.category}</p>
+
+                                    <p>
+                                          <b>User:</b>{" "}
+                                          {user ? `${user.name} (${user.email})` : "No user found"}
+                                    </p>
 
                                     <small>
                                           Created: {post.createdAt?.toLocaleString()}
@@ -112,6 +143,7 @@ const PostPage = () => {
                                     </button>
                               </div>
                         ))}
+
                   </div>
             </div>
       )

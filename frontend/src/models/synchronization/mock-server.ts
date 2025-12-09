@@ -1,4 +1,4 @@
-export const mockPull = async (lastPulledAt: number) => {
+export const mockPull = async () => {
       return {
             changes: {
                   posts: {

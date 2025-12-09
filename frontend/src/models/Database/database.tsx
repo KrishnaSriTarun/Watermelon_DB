@@ -3,6 +3,7 @@ import LokiJSAdapter from '@nozbe/watermelondb/adapters/lokijs'
 import { mySchema } from './../Schema/schema';
 import { migrations } from '../Migrations/migration'
 import Post from '../tables/Post';
+import User from '../tables/User';
 
 const adapter = new LokiJSAdapter({
       schema: mySchema,
@@ -14,5 +15,5 @@ const adapter = new LokiJSAdapter({
 
 export const database = new Database({
       adapter,
-      modelClasses: [Post],
+       modelClasses: [Post, User],
 });
